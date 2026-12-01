@@ -1,0 +1,28 @@
+.cat-section{margin:clamp(2rem,5vw,4.5rem) 0;min-width:0}
+.cat-section [hidden]{display:none!important}
+.cat-section h2{margin:.2rem 0 .75rem}
+.cat-section p{line-height:1.65}
+.cat-lead{max-width:72ch;margin:.4rem 0 1.45rem}
+.cat-school{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1rem,5vw,5rem)}
+.cat-school aside{border-inline-start:2px solid #bd856a;padding-inline-start:1.5rem}
+.cat-section a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.cat-filters,.cat-workshop [data-workshop-controls]{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1rem}
+.cat-filters label,.cat-workshop label{display:grid;gap:.45rem;font-size:.875rem;font-weight:600;min-width:0}
+.cat-filters label:first-child{flex:1 1 14rem}
+.cat-section select,.cat-section input{color:inherit;background-color:transparent;background-color:Canvas;color:CanvasText;border:1px solid #848991;border-radius:.3rem;font:inherit;font-weight:400;min-height:2.8rem;max-width:100%;padding:.55rem .8rem}
+.cat-list-head{display:flex;align-items:center;gap:1.2rem;margin-top:1rem;font-size:.875rem}
+.cat-list-head button,.cat-secondary{border:0;background:transparent;padding:.5rem 0;color:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;font:inherit}
+.cat-item{border-top:1px solid color-mix(in srgb,currentColor 22%,transparent);display:grid;grid-template-columns:minmax(9rem, .38fr) minmax(0,1fr);gap:1.2rem;padding:1.4rem 0}
+.cat-item h3{margin:0;font-size:clamp(1.15rem,2vw,1.55rem)}
+.cat-item h3 a{color:inherit;text-decoration:none}
+.cat-item h3 a:hover{text-decoration:underline}
+.cat-item p{margin:.55rem 0;max-width:75ch}
+.cat-meta,.cat-item small{font-size:.875rem}
+.cat-meta{padding-top:.2rem}
+.cat-workshop{padding:clamp(1rem,4vw,2.3rem);border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:.35rem}
+.cat-cells{margin-top:1.5rem;display:flex;gap:.4rem;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.cat-cells span{width:2.6rem;height:2.6rem;display:grid;place-items:center;border:1px solid currentColor;border-radius:.2rem}
+.cat-cells [data-state=out]{border-style:dashed;text-decoration:line-through}
+.cat-cells [data-state=found]{background:#163f3f;color:white;border-color:#163f3f;font-weight:bold}
+.cat-section button:disabled{opacity:.55;cursor:default}
+@media(max-width:700px){.cat-school{grid-template-columns:1fr}.cat-item{grid-template-columns:1fr;gap:.4rem}.cat-filters label{flex:1 1 9rem}.cat-filters label:first-child{flex-basis:100%}}
