@@ -4,16 +4,30 @@ export const person = {
  intro: 'Je pilote la performance à France Travail Mayotte, j’enseigne l’informatique et je développe des outils pour éclairer la décision.'
 };
 export const milestones = [
+ ['2026','Résilience 976, prix thématique « Entreprises »','GT SAS · Mayotte','Cofondateur de GT SAS aux côtés de Mathieu Muller, j’ai participé à la création de Résilience 976 pour les foyers de Mayotte. Notre équipe a reçu le prix à Paris, au ministère de l’Intérieur, lors des Trophées de la Journée nationale de la résilience.'],
  ['2023','Statistiques, études et évaluations','France Travail · Mayotte','La création du service Statistiques, Études, Évaluations et Prospections élargit mon travail de pilotage à la lecture du marché du travail et à l’évaluation des actions.'],
  ['2021','Supervision des services téléphoniques','France Travail · Mayotte','À partir de février, je supervise les activités du 3949 et du 3995. Suivre le service rendu aux candidats et aux employeurs demande de rapprocher les indicateurs et les observations des équipes.'],
  ['2020','Du terrain régional au territoire mahorais','Service public de l’emploi','Je rejoins Mayotte à la fin de l’année après un parcours en Provence-Alpes-Côte d’Azur. Le suivi régional prend tout son sens lorsqu’il permet à une agence d’identifier une action concrète.'],
  ['2016','Management de projet en systèmes d’information','Institut G4 · Marseille','Mon parcours à l’Institut G4 associe informatique et conduite de projet. En alternance chez STMicroelectronics à Rousset, je travaille sur les systèmes d’information et la communication technique.']
 ];
 export const projects = [
- {slug:'resilience-976',name:'Résilience 976',category:'Impact territorial',tech:'Web',year:'2026',status:'Déployé',image:'resilience',blurb:'Aider les habitants de Mayotte à préparer leur foyer face aux risques naturels.',role:'Conception du parcours de préparation avec GT SAS.',sections:[
- ['Un besoin de proximité','Comment passer de la lecture d’une consigne à la préparation effective de son foyer ? À Mayotte, le projet part des risques auxquels les habitants peuvent être confrontés, dont les cyclones, les séismes et les inondations.'],
- ['Du diagnostic au plan d’action','Le visiteur réalise un diagnostic de préparation, identifie des actions à mener puis retrouve les éléments de son kit d’urgence. Des quiz et des consignes accompagnent cette progression.'],
- ['Travail avec le territoire','La démarche prévoit la relecture des contenus et l’expérimentation du parcours avec des relais locaux. La plateforme peut se découvrir en ligne.']],link:['Consulter la plateforme','https://resilience-976.fr']},
+ {
+  slug: 'resilience-976',
+  name: 'Résilience 976',
+  category: 'Impact territorial',
+  tech: 'Web',
+  year: '2026',
+  status: 'Déployé',
+  image: 'resilience',
+  blurb: 'À Mayotte, chaque foyer peut évaluer sa préparation aux risques naturels et créer son plan d’urgence gratuitement, sans compte.',
+  role: 'Avec Mathieu Muller, je fais partie des cofondateurs de GT SAS. Pour Résilience 976, j’ai conçu avec l’équipe le parcours qui transforme les réponses de chaque foyer en un plan d’action personnalisé.',
+  award: 'Prix thématique « Entreprises »',
+  sections: [
+   ['Se préparer en famille à Mayotte', 'Que reste-t-il à prévoir si un cyclone approche ? Le diagnostic aide chaque foyer à faire le point sur ses réserves, son matériel et les gestes à connaître. Il couvre aussi les inondations, les séismes et les mouvements de terrain.'],
+   ['Un plan à garder sous la main', 'Les réponses permettent de dresser une liste des actions prioritaires et de composer un kit d’urgence adapté au foyer. Chacun peut télécharger son plan en PDF et tester ses réflexes avec des quiz et des mises en situation.']
+  ],
+  link: ['Découvrir Résilience 976', 'https://resilience-976.fr/']
+ },
  {slug:'gestion-patrimoine',name:'Gestion Patrimoine',category:'Développement',tech:'Next.js',year:'2026',status:'En développement',image:'patrimoine',blurb:'Relier trésorerie, comptabilité, fiscalité et patrimoine dans une application locale.',role:'Conception et développement d’une application personnelle.',sections:[
  ['Une opération, plusieurs lectures','Un remboursement de capital diminue la trésorerie et la dette. Pour expliquer correctement son effet, l’application distingue quatre lectures d’une même opération.'],
  ['Une architecture locale','L’interface repose sur Next.js et le stockage sur PostgreSQL avec Prisma. Le fonctionnement local permet de travailler sur des données personnelles dans un environnement dédié.'],

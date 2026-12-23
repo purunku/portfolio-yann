@@ -6,7 +6,7 @@ const monthName = month => new Intl.DateTimeFormat('fr-FR',{ month:'long', year:
 const options = (entries) => entries.map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join('');
 const disclosure = (title, body) => '<details><summary>'+title+'</summary><p>'+body+'</p></details>';
 
-export function dashboard(kind) {
+export function dashboard(kind, basePath = '') {
   if (!Object.hasOwn(metrics,kind)) throw new Error('Rubrique inconnue');
   const file = new URL('./indicateurs/'+kind+'.json',import.meta.url);
   const data = existsSync(file) ? validate(JSON.parse(readFileSync(file,'utf8')),kind) : null;
@@ -21,6 +21,6 @@ export function dashboard(kind) {
     ? disclosure('Trésorerie, résultat et financement','Le suivi de trésorerie intègre les encaissements, décaissements, travaux et échéances du prêt. Dans une échéance, les intérêts représentent le coût de financement et le remboursement du capital réduit la dette. Le résultat comptable suit d’autres règles, notamment l’amortissement. Le résultat fiscal dépend du régime applicable.')
     : disclosure('Choisir une référence comparable','La comparaison exige les mêmes dates, devise et convention de réinvestissement des revenus. Les frais inclus, la fréquence de valorisation et la fiscalité retenue doivent être documentés pour chaque série. Les indices de marché et les simulations ne sont pas intégrés à cet export.');
   const caveat = kind === 'finances' ? '<p class="db-note">Cette rubrique présente une démarche personnelle. Elle ne constitue pas un conseil en investissement personnalisé. Les performances passées ne préjugent pas des performances futures.</p>' : '';
-  return '<section class="panel db-panel" data-db><h2>Tableau de bord '+(kind==='immobilier'?'immobilier':'financier')+'</h2>'+(populated?'<p>Export validé et actualisé le '+new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeZone:'UTC'}).format(new Date(data.asOf))+'.</p>':'')+filters+'<h3>Méthodes de lecture</h3>'+specific+Object.values(metrics[kind]).map(([title,unit,body])=>disclosure(title,body)).join('')+caveat+'</section>'+(populated?'<script src="/assets/dashboard.js" defer></script>':'');
+  return '<section class="panel db-panel" data-db><h2>Tableau de bord '+(kind==='immobilier'?'immobilier':'financier')+'</h2>'+(populated?'<p>Export validé et actualisé le '+new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeZone:'UTC'}).format(new Date(data.asOf))+'.</p>':'')+filters+'<h3>Méthodes de lecture</h3>'+specific+Object.values(metrics[kind]).map(([title,unit,body])=>disclosure(title,body)).join('')+caveat+'</section>'+(populated?'<script src="'+basePath+'/assets/dashboard.js" defer></script>':'');
 }
 

@@ -4,6 +4,9 @@ const entries = JSON.parse(readFileSync(new URL('./contenus/catalogues.fr.json',
 const sortByUpdate = (a, b) => b.updated.localeCompare(a.updated);
 entries.articles.sort(sortByUpdate);
 export function latestArticle() { return entries.articles[0] ?? null; }
+export function projectArticle(slug) {
+  return entries.articles.find(article => article.project === slug);
+}
 const entities = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'};
 const escape = value => String(value).replace(/[&<>"']/g, c => entities[c]);
 const dateFormat = new Intl.DateTimeFormat('fr-FR', {dateStyle:'long', timeZone:'UTC'});
@@ -37,7 +40,7 @@ function library(kind) {
   const items = entries[kind];
   const noun = article?'publication':'ressource';
   const title = article?'Articles parus ailleurs':'Ressources pour la classe';
-  const description = article?'Une sélection de pages que le lycée des Lumières crédite à Yann Tchobdrenovitch. Chaque titre ouvre la publication originale.':'Une sélection de cours et d’activités externes pour les élèves et leurs enseignants. Chaque titre ouvre le support chez son éditeur.';
+  const description = article?'Retrouvez les articles que j’ai publiés au lycée des Lumières et les communiqués qui présentent nos projets. Chaque titre ouvre la publication originale.':'Une sélection de cours et d’activités externes pour les élèves et leurs enseignants. Chaque titre ouvre le support chez son éditeur.';
   if (!items.length) return `<section class="cat-section"><h2>${title}</h2><p>Aucune ${noun} disponible pour le moment.</p></section>`;
   return `<section class="cat-section" data-catalogue data-noun="${noun}"><h2>${title}</h2><p class="cat-lead">${description}</p>
     <div class="cat-filters" hidden><label>Recherche<input type="search" placeholder="Titre, mot-clé…" data-query></label>
@@ -62,12 +65,12 @@ function workshop() {
   </section>`;
 }
 
-export function catalogue(kind) {
+export function catalogue(kind, basePath = '') {
   if (!['nsi','articles'].includes(kind)) throw Error('Catalogue inconnu.');
   const intro = kind==='nsi' ? `<section class="cat-section cat-school">
     <div><p class="kicker">Enseignement à Mayotte</p><h2>L’informatique au lycée</h2>
     <p>Mon parcours d’enseignant en numérique et sciences informatiques nourrit cette bibliothèque. Les supports personnels et les réalisations d’élèves seront ajoutés après vérification de leurs droits de diffusion.</p></div>
     <aside><h3>Les métiers du numérique en classe</h3><p>Du 2 au 6 décembre 2024, le programme du lycée des Lumières prévoyait des échanges en visioconférence avec des professionnels du développement, de la cybersécurité, de la donnée et de la recherche.</p><a href="https://lpo-des-lumieres.ac-mayotte.fr/Semaine-NSI.html">Lire le programme du lycée</a></aside>
   </section>` : '';
-  return `<link rel="stylesheet" href="/assets/catalogue.css">${intro}${library(kind)}${kind==='nsi'?workshop():''}<script defer src="/assets/catalogue.js"></script>`;
+  return `<link rel="stylesheet" href="${basePath}/assets/catalogue.css">${intro}${library(kind)}${kind==='nsi'?workshop():''}<script defer src="${basePath}/assets/catalogue.js"></script>`;
 }
